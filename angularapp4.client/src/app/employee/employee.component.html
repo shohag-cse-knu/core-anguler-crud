@@ -1,0 +1,22 @@
+<h1 id="tableLabel">Employee List</h1>
+
+<table *ngIf="employees">
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Salary</th>
+      <th>Date of Birth</th>
+      <th>Department</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let emp of employees">
+      <td>{{ emp.name }}</td>
+      <td>{{ emp.email }}</td>
+      <td>{{ emp.salary }}</td>
+      <td>{{ emp.dateOfBirth }}</td>
+      <td>{{ emp.department }}</td>
+    </tr>
+  </tbody>
+</table>
