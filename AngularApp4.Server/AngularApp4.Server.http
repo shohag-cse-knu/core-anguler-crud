@@ -3,4 +3,7 @@
 GET {{AngularApp4.Server_HostAddress}}/weatherforecast/
 Accept: application/json
 
+GET {{AngularApp4.Server_HostAddress}}/employees/
+Accept: application/json
+
 ###

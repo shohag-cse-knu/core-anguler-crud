@@ -26,7 +26,7 @@ export class EmployeeComponent implements OnInit {
 
   getEmployees() {
     this.http.get<Employee[]>('/employees').subscribe(
-      
+
       (result) => {
         this.employees = result;
         console.log(this.employees);

@@ -8,6 +8,18 @@ builder.Services.AddControllersWithViews();
 builder.Services.AddDbContext<MVCDemoDBContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("MvcDemoConnectionString")));
 
+// Add CORS services
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowAngularApp",
+        policy =>
+        {
+            policy.WithOrigins("http://localhost:4200") // Angular dev server
+                  .AllowAnyHeader()
+                  .AllowAnyMethod();
+        });
+});
+
 // Add services to the container.
 
 builder.Services.AddControllers();
@@ -16,6 +28,9 @@ builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
+
+// Use CORS
+app.UseCors("AllowAngularApp");
 
 app.UseDefaultFiles();
 app.UseStaticFiles();
